@@ -5,6 +5,8 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <iomanip>
+#include <sstream>
 
 #ifndef SORT_PROJECT_ROOT
 #define SORT_PROJECT_ROOT "."
@@ -78,6 +80,56 @@ namespace
 
 }
 
+void printTableHeader()
+{
+    std::cout
+        << std::left
+        << std::setw(22) << "dataset" << " | "
+        << std::right
+        << std::setw(8) << "size" << " | "
+        << std::left
+        << std::setw(16) << "algorithm" << " | "
+        << std::right
+        << std::setw(14) << "custom_us" << " | "
+        << std::setw(19) << "forward_list_us" << " | "
+        << std::setw(20) << "forward_list/custom" << " | "
+        << "comparison\n";
+}
+
+void printTableRow(const std::string &line)
+{
+    std::istringstream row(line);
+
+    std::string dataset;
+    std::string size;
+    std::string algorithm;
+    std::string customTime;
+    std::string forwardTime;
+    std::string ratio;
+    std::string comparison;
+
+    std::getline(row, dataset, '\t');
+    std::getline(row, size, '\t');
+    std::getline(row, algorithm, '\t');
+    std::getline(row, customTime, '\t');
+    std::getline(row, forwardTime, '\t');
+    std::getline(row, ratio, '\t');
+    std::getline(row, comparison);
+
+    std::cout
+        << std::left
+        << std::setw(22) << dataset << " | "
+        << std::right
+        << std::setw(8) << size << " | "
+        << std::left
+        << std::setw(16) << algorithm << " | "
+        << std::right
+        << std::setw(14) << customTime << " | "
+        << std::setw(19) << forwardTime << " | "
+        << std::setw(20) << ratio << " | "
+        << comparison << '\n';
+}
+
 int main(int argc, char **argv)
 {
     Options options;
@@ -117,15 +169,15 @@ int main(int argc, char **argv)
                   << ", повторов: " << options.repeats
                   << ", результаты: " << options.outFile << "\n\n";
 
-        std::cout << header << '\n';
+        printTableHeader();
 
         const BenchmarkSummary summary = runAllBenchmarks(
             options.dataDir,
             options.repeats,
             [&out](const std::string &line)
             {
-                std::cout << line << std::endl;
-                out << line << std::endl;
+                printTableRow(line);
+                out << line << '\n';
             });
 
         std::cout << "\nСравнений: " << summary.total
