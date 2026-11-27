@@ -1,7 +1,9 @@
 #pragma once
 
 #include "sort_interface.h"
+#include "forward_list_sort_interface.h"
 
+#include <vector>
 #include <cstddef>
 #include <functional>
 #include <string>
@@ -28,6 +30,13 @@ BenchmarkResult runBenchmark(
     const std::string &method,
     SortFunction sort,
     const Node *input,
+    const std::string &dataset,
+    int repeats = 1);
+
+BenchmarkResult runForwardListBenchmark(
+    const std::string &method,
+    ForwardListSortFunction sort,
+    const std::vector<int> &input,
     const std::string &dataset,
     int repeats = 1);
 

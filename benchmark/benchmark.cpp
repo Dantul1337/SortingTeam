@@ -51,7 +51,28 @@ namespace
         }
         return ok ? static_cast<long long>(timeUs) : -1;
     }
+    long long singleForwardListRun(
+        ForwardListSortFunction sort,
+        const std::vector<int> &input,
+        const std::vector<int> &expected)
+    {
+        std::forward_list<int> work(input.begin(), input.end());
 
+        const auto start = std::chrono::steady_clock::now();
+        sort(work);
+        const auto stop = std::chrono::steady_clock::now();
+
+        const auto timeUs =
+            std::chrono::duration_cast<std::chrono::microseconds>(
+                stop - start)
+                .count();
+
+        const std::vector<int> actual(work.begin(), work.end());
+
+        return actual == expected
+                   ? static_cast<long long>(timeUs)
+                   : -1;
+    }
 }
 
 std::string BenchmarkResult::toLine() const
@@ -89,6 +110,41 @@ BenchmarkResult runBenchmark(const std::string &method,
 
     std::sort(times.begin(), times.end());
     return BenchmarkResult{dataset, size, method, times[times.size() / 2]};
+}
+
+BenchmarkResult runForwardListBenchmark(
+    const std::string &method,
+    ForwardListSortFunction sort,
+    const std::vector<int> &input,
+    const std::string &dataset,
+    int repeats)
+{
+    std::vector<int> expected = input;
+    std::sort(expected.begin(), expected.end());
+
+    std::vector<long long> times;
+
+    for (int i = 0; i < std::max(repeats, 1); ++i)
+    {
+        const long long timeUs =
+            singleForwardListRun(sort, input, expected);
+
+        if (timeUs < 0)
+        {
+            return BenchmarkResult{
+                dataset, input.size(), method, -1};
+        }
+
+        times.push_back(timeUs);
+    }
+
+    std::sort(times.begin(), times.end());
+
+    return BenchmarkResult{
+        dataset,
+        input.size(),
+        method,
+        times[times.size() / 2]};
 }
 
 BenchmarkSummary runAllBenchmarks(
