@@ -85,17 +85,18 @@ BenchmarkResult runBenchmark(const std::string& method,
     return BenchmarkResult{dataset, size, method, times[times.size() / 2]};
 }
 
-std::vector<std::string> runAllBenchmarks(
+BenchmarkSummary runAllBenchmarks(
     const std::string& dataRoot,
     int repeats,
     const std::function<void(const std::string&)>& onResult)
 {
-    std::vector<std::string> logs;
+    BenchmarkSummary summary;
 
     const std::vector<std::string> files = listAllDataFiles(dataRoot);
+
     if (files.empty()) {
         std::cerr << "[skip] no data files in " << dataRoot << '\n';
-        return logs;
+        return summary;
     }
 
     for (const std::string& file : files) {
@@ -103,15 +104,26 @@ std::vector<std::string> runAllBenchmarks(
 
         for (const Algorithm& algorithm : algorithms()) {
             const BenchmarkResult result = runBenchmark(
-                algorithm.name, algorithm.sort, input, datasetName(file), repeats);
+                algorithm.name,
+                algorithm.sort,
+                input,
+                datasetName(file),
+                repeats
+            );
 
-            logs.push_back(result.toLine());
+            ++summary.total;
+
+            if (!result.valid()) {
+                ++summary.invalid;
+            }
+
             if (onResult) {
-                onResult(logs.back());
+                onResult(result.toLine());
             }
         }
 
         deleteList(input);
     }
-    return logs;
+
+    return summary;
 }

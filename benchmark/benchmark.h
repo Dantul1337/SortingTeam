@@ -2,9 +2,9 @@
 
 #include "sort_interface.h"
 
+#include <cstddef>
 #include <functional>
 #include <string>
-#include <vector>
 
 struct BenchmarkResult
 {
@@ -18,13 +18,20 @@ struct BenchmarkResult
     std::string toLine() const;
 };
 
-BenchmarkResult runBenchmark(const std::string &method,
-                             SortFunction sort,
-                             const Node *input,
-                             const std::string &dataset,
-                             int repeats = 1);
+struct BenchmarkSummary
+{
+    std::size_t total = 0;
+    std::size_t invalid = 0;
+};
 
-std::vector<std::string> runAllBenchmarks(
+BenchmarkResult runBenchmark(
+    const std::string &method,
+    SortFunction sort,
+    const Node *input,
+    const std::string &dataset,
+    int repeats = 1);
+
+BenchmarkSummary runAllBenchmarks(
     const std::string &dataRoot,
     int repeats,
     const std::function<void(const std::string &)> &onResult = nullptr);
