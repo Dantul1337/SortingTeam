@@ -106,11 +106,18 @@ int main(int argc, char **argv)
             std::cerr << "Не удалось открыть файл результатов: " << options.outFile << '\n';
             return 1;
         }
-        out << "dataset\tsize\tmethod\ttime_us\n";
 
-        std::cout << "Данные: " << options.dataDir << ", повторов: " << options.repeats
+        const std::string header =
+            "dataset\tsize\talgorithm\tcustom_us\t"
+            "forward_list_us\tforward_list/custom\tcomparison";
+
+        out << header << '\n';
+
+        std::cout << "Данные: " << options.dataDir
+                  << ", повторов: " << options.repeats
                   << ", результаты: " << options.outFile << "\n\n";
-        std::cout << "dataset\tsize\tmethod\ttime_us\n";
+
+        std::cout << header << '\n';
 
         const BenchmarkSummary summary = runAllBenchmarks(
             options.dataDir,
@@ -121,9 +128,10 @@ int main(int argc, char **argv)
                 out << line << std::endl;
             });
 
-        std::cout << "\nЗамеров: " << summary.total
-                  << ", с неверным результатом (-1): "
-                  << summary.invalid << '\n';
+        std::cout << "\nСравнений: " << summary.total
+                  << ", некорректных результатов: " << summary.invalid
+                  << ", forward_list ещё не реализован: "
+                  << summary.notImplemented << '\n';
 
         if (summary.invalid > 0)
         {
