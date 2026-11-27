@@ -9,44 +9,48 @@
 #include <iostream>
 #include <sstream>
 
-namespace {
-std::vector<int> collect(const Node* head, std::size_t limit, bool& tooLong)
+namespace
 {
-    std::vector<int> values;
-    values.reserve(limit);
-    tooLong = false;
-    while (head != nullptr) {
-        if (values.size() >= limit) {
-            tooLong = true;
-            break;
+    std::vector<int> collect(const Node *head, std::size_t limit, bool &tooLong)
+    {
+        std::vector<int> values;
+        values.reserve(limit);
+        tooLong = false;
+        while (head != nullptr)
+        {
+            if (values.size() >= limit)
+            {
+                tooLong = true;
+                break;
+            }
+            values.push_back(head->data);
+            head = head->next;
         }
-        values.push_back(head->data);
-        head = head->next;
+        return values;
     }
-    return values;
-}
 
-long long singleRun(SortFunction sort, const Node* input, std::size_t size,
-                    const std::vector<int>& expected)
-{
-    Node* work = copyList(input);
+    long long singleRun(SortFunction sort, const Node *input, std::size_t size,
+                        const std::vector<int> &expected)
+    {
+        Node *work = copyList(input);
 
-    const auto start = std::chrono::steady_clock::now();
-    sort(work);
-    const auto stop = std::chrono::steady_clock::now();
+        const auto start = std::chrono::steady_clock::now();
+        sort(work);
+        const auto stop = std::chrono::steady_clock::now();
 
-    const auto timeUs =
-        std::chrono::duration_cast<std::chrono::microseconds>(stop - start).count();
+        const auto timeUs =
+            std::chrono::duration_cast<std::chrono::microseconds>(stop - start).count();
 
-    bool tooLong = false;
-    const std::vector<int> actual = collect(work, size, tooLong);
-    const bool ok = !tooLong && actual == expected;
- 
-    if (!tooLong) {
-        deleteList(work);
+        bool tooLong = false;
+        const std::vector<int> actual = collect(work, size, tooLong);
+        const bool ok = !tooLong && actual == expected;
+
+        if (!tooLong)
+        {
+            deleteList(work);
+        }
+        return ok ? static_cast<long long>(timeUs) : -1;
     }
-    return ok ? static_cast<long long>(timeUs) : -1;
-}
 
 }
 
@@ -60,10 +64,10 @@ std::string BenchmarkResult::toLine() const
     return oss.str();
 }
 
-BenchmarkResult runBenchmark(const std::string& method,
+BenchmarkResult runBenchmark(const std::string &method,
                              SortFunction sort,
-                             const Node* input,
-                             const std::string& dataset,
+                             const Node *input,
+                             const std::string &dataset,
                              int repeats)
 {
     const std::size_t size = listSize(input);
@@ -73,9 +77,11 @@ BenchmarkResult runBenchmark(const std::string& method,
     std::sort(expected.begin(), expected.end());
 
     std::vector<long long> times;
-    for (int i = 0; i < std::max(repeats, 1); ++i) {
+    for (int i = 0; i < std::max(repeats, 1); ++i)
+    {
         const long long t = singleRun(sort, input, size, expected);
-        if (t < 0) {
+        if (t < 0)
+        {
             return BenchmarkResult{dataset, size, method, -1};
         }
         times.push_back(t);
@@ -86,38 +92,43 @@ BenchmarkResult runBenchmark(const std::string& method,
 }
 
 BenchmarkSummary runAllBenchmarks(
-    const std::string& dataRoot,
+    const std::string &dataRoot,
     int repeats,
-    const std::function<void(const std::string&)>& onResult)
+    const std::function<void(const std::string &)> &onResult)
 {
     BenchmarkSummary summary;
 
     const std::vector<std::string> files = listAllDataFiles(dataRoot);
 
-    if (files.empty()) {
+    if (files.empty())
+    {
         std::cerr << "[skip] no data files in " << dataRoot << '\n';
         return summary;
     }
 
-    for (const std::string& file : files) {
-        Node* input = loadList(file);
+    for (const std::string &file : files)
+    {
+        const std::vector<int> values = loadValues(file);
+        Node *input = createList(values.data(), values.size());
 
-        for (const Algorithm& algorithm : algorithms()) {
+        for (const Algorithm &algorithm : algorithms())
+        {
             const BenchmarkResult result = runBenchmark(
                 algorithm.name,
                 algorithm.sort,
                 input,
                 datasetName(file),
-                repeats
-            );
+                repeats);
 
             ++summary.total;
 
-            if (!result.valid()) {
+            if (!result.valid())
+            {
                 ++summary.invalid;
             }
 
-            if (onResult) {
+            if (onResult)
+            {
                 onResult(result.toLine());
             }
         }
