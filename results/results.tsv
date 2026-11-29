@@ -1,61 +1,61 @@
 dataset	size	algorithm	custom_us	forward_list_us	forward_list/custom	comparison
-insertion_average	10000	BubbleSort	477555.600	329101.000	0.689	forward_list faster x1.451
-insertion_average	10000	InsertionSort	225020.300	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_average	10000	MergeSort	1243.300	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_average	10000	QuickSort	1568.400	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_average	10000	RadixSort	742.700	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_best	1000	BubbleSort	5.500	5.500	1.000	equal
-insertion_best	1000	InsertionSort	4.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_best	1000	MergeSort	81.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_best	1000	QuickSort	593.500	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_best	1000	RadixSort	19.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_worst	20000	BubbleSort	1183.600	654.000	0.553	forward_list faster x1.810
-insertion_worst	20000	InsertionSort	1216934.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_worst	20000	MergeSort	1430.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_worst	20000	QuickSort	1248817.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-insertion_worst	20000	RadixSort	1302.300	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_average	10000	BubbleSort	361515.000	351524.800	0.972	forward_list faster x1.028
-merge_average	10000	InsertionSort	207263.800	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_average	10000	MergeSort	1257.900	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_average	10000	QuickSort	1468.500	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_average	10000	RadixSort	361.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_best	1000	BubbleSort	8.500	6.200	0.729	forward_list faster x1.371
-merge_best	1000	InsertionSort	6.300	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_best	1000	MergeSort	42.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_best	1000	QuickSort	793.700	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_best	1000	RadixSort	20.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_worst	20000	BubbleSort	1289531.400	1202510.700	0.933	forward_list faster x1.072
-merge_worst	20000	InsertionSort	1396493.400	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_worst	20000	MergeSort	1643.100	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_worst	20000	QuickSort	2283.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-merge_worst	20000	RadixSort	1591.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_average	10000	BubbleSort	335855.700	352258.000	1.049	forward_list slower x1.049
-quick_average	10000	InsertionSort	234216.000	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_average	10000	MergeSort	2821.700	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_average	10000	QuickSort	3332.900	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_average	10000	RadixSort	507.100	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_best	1000	BubbleSort	29.600	31.000	1.047	forward_list slower x1.047
-quick_best	1000	InsertionSort	1036.400	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_best	1000	MergeSort	49.100	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_best	1000	QuickSort	40.000	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_best	1000	RadixSort	30.100	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_worst	20000	BubbleSort	286.500	323.900	1.131	forward_list slower x1.131
-quick_worst	20000	InsertionSort	147.300	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_worst	20000	MergeSort	1750.400	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_worst	20000	QuickSort	1184450.000	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-quick_worst	20000	RadixSort	1413.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_average	10000	BubbleSort	345014.700	324063.100	0.939	forward_list faster x1.065
-radix_average	10000	InsertionSort	203933.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_average	10000	MergeSort	1365.800	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_average	10000	QuickSort	2157.300	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_average	10000	RadixSort	359.900	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_best	1000	BubbleSort	1514.000	1492.900	0.986	forward_list faster x1.014
-radix_best	1000	InsertionSort	428.900	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_best	1000	MergeSort	154.800	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_best	1000	QuickSort	64.800	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_best	1000	RadixSort	10.000	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_worst	20000	BubbleSort	1627030.900	1571323.200	0.966	forward_list faster x1.035
-radix_worst	20000	InsertionSort	1392299.000	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_worst	20000	MergeSort	2885.000	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_worst	20000	QuickSort	4606.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
-radix_worst	20000	RadixSort	1761.500	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+insertion_average	10000	BubbleSort	361180.300	324115.400	0.897	forward_list faster x1.114
+insertion_average	10000	InsertionSort	203772.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+insertion_average	10000	MergeSort	1345.300	2141.200	1.592	forward_list slower x1.592
+insertion_average	10000	QuickSort	2444.700	5219.900	2.135	forward_list slower x2.135
+insertion_average	10000	RadixSort	463.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+insertion_best	1000	BubbleSort	5.500	4.800	0.873	forward_list faster x1.146
+insertion_best	1000	InsertionSort	3.400	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+insertion_best	1000	MergeSort	43.900	56.400	1.285	forward_list slower x1.285
+insertion_best	1000	QuickSort	64.400	77.000	1.196	forward_list slower x1.196
+insertion_best	1000	RadixSort	12.900	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+insertion_worst	20000	BubbleSort	479.100	317.200	0.662	forward_list faster x1.510
+insertion_worst	20000	InsertionSort	1099002.300	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+insertion_worst	20000	MergeSort	1298.200	2288.500	1.763	forward_list slower x1.763
+insertion_worst	20000	QuickSort	2131.300	4553.600	2.137	forward_list slower x2.137
+insertion_worst	20000	RadixSort	1341.100	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+merge_average	10000	BubbleSort	326895.700	324605.600	0.993	forward_list faster x1.007
+merge_average	10000	InsertionSort	198311.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+merge_average	10000	MergeSort	1630.300	2009.200	1.232	forward_list slower x1.232
+merge_average	10000	QuickSort	1778.900	3135.000	1.762	forward_list slower x1.762
+merge_average	10000	RadixSort	371.400	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+merge_best	1000	BubbleSort	5.100	4.500	0.882	forward_list faster x1.133
+merge_best	1000	InsertionSort	3.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+merge_best	1000	MergeSort	44.500	78.500	1.764	forward_list slower x1.764
+merge_best	1000	QuickSort	48.700	78.000	1.602	forward_list slower x1.602
+merge_best	1000	RadixSort	12.800	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+merge_worst	20000	BubbleSort	1229898.300	1523731.700	1.239	forward_list slower x1.239
+merge_worst	20000	InsertionSort	1493996.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+merge_worst	20000	MergeSort	1604.100	3867.800	2.411	forward_list slower x2.411
+merge_worst	20000	QuickSort	7742.600	9789.700	1.264	forward_list slower x1.264
+merge_worst	20000	RadixSort	1835.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+quick_average	10000	BubbleSort	331584.000	327457.900	0.988	forward_list faster x1.013
+quick_average	10000	InsertionSort	198016.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+quick_average	10000	MergeSort	1435.900	2849.800	1.985	forward_list slower x1.985
+quick_average	10000	QuickSort	3197.800	5619.500	1.757	forward_list slower x1.757
+quick_average	10000	RadixSort	385.300	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+quick_best	1000	BubbleSort	40.800	39.900	0.978	forward_list faster x1.023
+quick_best	1000	InsertionSort	1284.700	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+quick_best	1000	MergeSort	74.100	135.300	1.826	forward_list slower x1.826
+quick_best	1000	QuickSort	70.500	119.100	1.689	forward_list slower x1.689
+quick_best	1000	RadixSort	30.300	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+quick_worst	20000	BubbleSort	284.300	251.700	0.885	forward_list faster x1.130
+quick_worst	20000	InsertionSort	191.600	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+quick_worst	20000	MergeSort	1322.800	2566.400	1.940	forward_list slower x1.940
+quick_worst	20000	QuickSort	1474.900	2601.100	1.764	forward_list slower x1.764
+quick_worst	20000	RadixSort	1176.500	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+radix_average	10000	BubbleSort	323353.900	326696.500	1.010	forward_list slower x1.010
+radix_average	10000	InsertionSort	197857.200	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+radix_average	10000	MergeSort	1401.400	2867.600	2.046	forward_list slower x2.046
+radix_average	10000	QuickSort	2968.400	5251.600	1.769	forward_list slower x1.769
+radix_average	10000	RadixSort	331.100	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+radix_best	1000	BubbleSort	1583.600	2010.500	1.270	forward_list slower x1.270
+radix_best	1000	InsertionSort	468.100	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+radix_best	1000	MergeSort	78.300	107.300	1.370	forward_list slower x1.370
+radix_best	1000	QuickSort	73.600	123.400	1.677	forward_list slower x1.677
+radix_best	1000	RadixSort	8.300	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+radix_worst	20000	BubbleSort	1503151.500	1498355.800	0.997	forward_list faster x1.003
+radix_worst	20000	InsertionSort	1370983.100	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
+radix_worst	20000	MergeSort	3068.400	4393.100	1.432	forward_list slower x1.432
+radix_worst	20000	QuickSort	5466.500	11367.300	2.079	forward_list slower x2.079
+radix_worst	20000	RadixSort	1717.700	NOT_IMPLEMENTED	N/A	NOT_IMPLEMENTED
