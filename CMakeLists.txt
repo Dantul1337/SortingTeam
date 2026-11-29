@@ -17,6 +17,7 @@ add_executable(sort_benchmark
     benchmark/benchmark.cpp
     benchmark/registry.cpp
     algorithms/bubble_sort.cpp
+        algorithms/forward_list/radix_sort.cpp
 )
 
 foreach(name insertion merge quick radix)
